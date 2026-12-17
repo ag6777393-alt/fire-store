@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fire Store</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 16px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand h1 span { color: #ea580c; }
+    .brand p { font-size: 11px; color: #6b7280; margin-top: 2px; }
+    .offer-pill {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-box { position: relative; }
+    .search-input {
+      width: 100%;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 36px 10px 12px;
+      font-size: 14px;
+      color: #111827;
+      outline: none;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: #f97316;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+    .main { padding: 14px 16px; }
+    .banner {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .banner-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .banner h2 { font-size: 16px; font-weight: 800; line-height: 1.35; }
+    .banner p { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+    .banner-btn {
+      margin-top: 12px;
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cat-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .cat-chip {
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-chip.active {
+      background: #ea580c;
+      color: #ffffff;
+      border-color: #ea580c;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .thumb-box {
+      width: 100%;
+      height: 104px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .cat-label { font-size: 10px; font-weight: 700; color: #ea580c; }
+    .prod-name { font-size: 14px; font-weight: 800; color: #111827; margin: 2px 0 6px; }
+    .variant-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 8px;
+    }
+    .price { font-size: 14px; font-weight: 800; color: #111827; }
+    .add-btn {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      background: #ea580c;
+      color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-box button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-box span { padding: 0 5px; font-size: 12px; font-weight: 800; }
+    .box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .wa-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-btn {
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 6px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.active { color: #ea580c; }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 50;
+      display: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .empty { text-align: center; padding: 40px 16px; color: #6b7280; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="top-row">
+        <div class="brand" onclick="switchTab('home')">
+          <div class="logo">🔥</div>
+          <div>
+            <h1>The Fire <span>Store</span></h1>
+            <p>Fast Delivery • WhatsApp Order</p>
+          </div>
+        </div>
+        <button type="button" class="offer-pill" onclick="switchTab('offers')">Offers</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="পণ্য খুঁজুন (যেমন: হরিতকি, কালো তিল, দেবিঘট...)" oninput="handleSearch(this.value)" />
+        <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main"></main>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="addModal" class="modal-backdrop">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:15px;font-weight:800;">নতুন পণ্য লিস্টিং যোগ করুন</h3>
+          <button type="button" onclick="closeModal()" style="background:none;border:none;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <form onsubmit="addProductSubmit(event)">
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">পণ্যের নাম *</label>
+          <input type="text" id="pName" class="field" required placeholder="যেমন: ধূপকাঠি" />
+
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">ক্যাটাগরি</label>
+          <select id="pCat" class="field">
+            <option value="পূজা সামগ্রী">পূজা সামগ্রী</option>
+            <option value="শস্য ও তিল">শস্য ও তিল</option>
+            <option value="মাটির পাত্র">মাটির পাত্র</option>
+          </select>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">দাম (₹) *</label>
+              <input type="number" id="pPrice" class="field" required min="1" placeholder="20" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">ইউনিট *</label>
+              <input type="text" id="pUnit" class="field" required value="1p" />
+            </div>
+          </div>
+
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">পণ্যের ছবি আপলোড করুন</label>
+          <input type="file" id="pPhoto" class="field" accept="image/*" onchange="previewPhoto(this)" />
+          <div id="photoPreviewBox" style="display:none;align-items:center;gap:10px;margin-bottom:10px;padding:8px;border:1px dashed #d1d5db;border-radius:10px;">
+            <img id="photoPreviewImg" src="" alt="Preview" style="width:52px;height:52px;object-fit:cover;border-radius:8px;" />
+            <span id="photoFileName" style="font-size:11px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;"></span>
+          </div>
+
+          <button type="submit" class="primary-btn" style="width:100%;padding:11px;font-size:13px;">লিস্টিং সেভ করুন</button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button type="button" class="nav-btn active" id="tab-home" onclick="switchTab('home')">🏠 Home</button>
+      <button type="button" class="nav-btn" id="tab-shop" onclick="switchTab('shop')">🛍️ Shop</button>
+      <button type="button" class="nav-btn" id="tab-offers" onclick="switchTab('offers')">🏷️ Offers</button>
+      <button type="button" class="nav-btn" id="tab-cart" onclick="switchTab('cart')">🧺 Cart<span id="cartCount" class="badge" style="display:none;">0</span></button>
+      <button type="button" class="nav-btn" id="tab-wish" onclick="switchTab('wish')">❤️ Wish<span id="wishCount" class="badge" style="display:none;">0</span></button>
+      <button type="button" class="nav-btn" id="tab-profile" onclick="switchTab('profile')">👤 Profile</button>
+    </nav>
+  </div>
+
+  <script>
+    const STORE_WA = "919123797520";
+    const STORAGE_KEY = "the_fire_store_custom_items_v4";
+
+    const defaultProducts = [
+      { id: 1, name: "হরিতকি", category: "পূজা সামগ্রী", badge: "🌿 হরিতকি", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABM0lEQVR42u3SMRGAMBAAwW+jD5ep8YAHZCR9iAdmnqfY4gzcbJxHe6SqwgQBKAClXwBc85LSAlAACkAABaAABFAACkAABaAANEkACkAJQAEoASgAJQAFoASgAJQAFIASgAJQAlAASgAKwNeNuys5AAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQRQAAIIIIACEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAApAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQEAABBBAAAUggAACKAABBBBAAQgggAAKQAlAASgBKAAlAAWgBKAAlAAUgBKAAlACUABKAApAAQigABSAAApAAQigABSAAApAASgVAZS+DEABKAClkjaGJn9S87WTWQAAAABJRU5ErkJggg==", variants: [{ label: "1p", price: 2 }, { label: "5p", price: 10 }] },
+      { id: 2, name: "ছোটো সরা", category: "মাটির পাত্র", badge: "🏺 ছোটো সরা", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABMklEQVR42u3SMQ0AIRAAQQRgCtMIwMIHGZTU4OETOIop1sBmUit5SVElEwSgAJSeALhGl44FoAAUgAAKQAEIoAAUgAAKQAFokgAUgBKAAlACUABKAApACUABKAEoACUABaAEoACUABSAv5tf1eEABBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAApAAAEEUAACCCCAAhBAAAEUgAACCKAABBBAAAUggAACKAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQEQQAABFIAAAgigAAQQQAAFIIAAAigAJQAFoASgAJQAFIASgAJQAlAASgAKQAlAASgBKAAFIIACUAACKAAFIIACUAACKAAFoBQEULoZgAJQAEohbZlTh0f+mgQJAAAAAElFTkSuQmCC", variants: [{ label: "1p", price: 12 }, { label: "5p", price: 60 }] },
+      { id: 3, name: "কালো তিল", category: "শস্য ও তিল", badge: "⚫ কালো তিল", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABNUlEQVR42u3SQRGAMAwAwSioM2RVC0IQgoAq6KfUAzMhPPZxBm42+tEeqaowQQAKQOkXANe8pLQAFIACEEABKAABFIACEEABKABNEoACUAJQAEoACkAJQAEoASgAJQAFoASgAJQAFIASgALwdeM+lRyAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAIQQAABFIAAAgigAAQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQRQAAIIIIACEEAAARSAAAIIoAAEEEAABSCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggIAACCCCAAhBAAAEUgAACCKAABBBAAAWgBKAAlAAUgBKAAlACUABKAApACUABKAEoACUABaAABFAACkAABaAABFAACkAABaAAlIoASl8GoAAUgFJJG0Fy+BUm7i0VAAAAAElFTkSuQmCC", variants: [{ label: "10g", price: 10 }, { label: "50g", price: 50 }] },
+      { id: 4, name: "জব", category: "শস্য ও তিল", badge: "🌾 জব", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABNUlEQVR42u3SMQ2AMBBA0XNRVUisHjxggKlT1ybUA8lxDG/4Bn5e9HY8UlVhggAUgNIvAK57SmkBKAAFIIACUAACKAAFIIACUACaJAAFoASgAJQAFIASgAJQAlAASgAKQAlAASgBKAAlAAXg68Z5KTkAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAUggAACKAABBBBAAQgggAAKQAABBFAAAggggAIQQAABFIAAAgigAAQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAQAAEEEAABSCAAAIoAAEEEEABCCCAAApACUABKAEoACUABaAEoACUABSAEoACUAJQAEoACkABCKAAFIAACkABCKAAFIAACkABKBUBlL4MQAEoAKWSNvCUt4bMdFcyAAAAAElFTkSuQmCC", variants: [{ label: "10g", price: 10 }, { label: "50g", price: 50 }] },
+      { id: 5, name: "মাসকরাই", category: "শস্য ও তিল", badge: "🫘 মাসকরাই", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABNElEQVR42u3SwQmAMBAAwYNUa1lpxE4ESwgpIKYH4Twf89gGlol29EeqKkwQgAJQ+gXAey4pLQAFoAAEUAAKQAAFoAAEUAAKQJMEoACUABSAEoACUAJQAEoACkAJQAEoASgAJQAFoASgAHzdeQ0lByCAAAIIIIAAAggggAACCCCAAAIIIIAAAgigAAQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQRQAAIIIIACEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggIgAACCKAABBBAAAUggAACKAABBBBAASgBKAAlAAWgBKAAlAAUgBKAAlACUABKAApACUABKAABFIACEEABKAABFIACEEABKAClIoDSlwEoAAWgVNIG35nhck1kcy0AAAAASUVORK5CYII=", variants: [{ label: "10g", price: 10 }, { label: "50g", price: 50 }] },
+      { id: 6, name: "পঞ্চশোস", category: "পূজা সামগ্রী", badge: "🌾 পঞ্চশোস", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABL0lEQVR42u3SMQ0AIAwAQYTg3wN7lWCBHfBAAmW44Q18rrRal5RVMUEACkDpC4Czd+laAApAAQigABSAAApAAQigABSAJglAASgBKAAlAAWgBKAAlAAUgBKAAlACUABKAApACUABeNyI0OUABBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAApAAAEEUAACCCCAAhBAAAEUgAACCKAABBBAAAUggAACKAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQEQQAABFIAAAgigAAQQQAAFIIAAAigAJQAFoASgAJQAFIASgAJQAlAASgAKQAlAASgBKAAFIIACUAACKAAFIIACUAACKAAFoJQEUHoZgAJQAEopbehiigT96guaAAAAAElFTkSuQmCC", variants: [{ label: "10g", price: 10 }, { label: "50g", price: 50 }] },
+      { id: 7, name: "পঞ্চগুরি", category: "পূজা সামগ্রী", badge: "🪔 পঞ্চগুরি", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABNElEQVR42u3SsQ2AMAwAQRfZkVWyIkMwAFLalBHZAcmY4opf4HXR+vFIVYUJAlAASr8AONaU0gJQAApAAAWgAARQAApAAAWgADRJAApACUABKAEoACUABaAEoACUABSAEoACUAJQAEoACsDXnfel5AAEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABFIAAAgigAAQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQRQAAIIIIACEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABARBAAAEUgAACCKAABBBAAAUggAACKAAlAAWgBKAAlAAUgBKAAlACUABKAApACUABKAEoAAUggAJQAAIoAAUggAJQAAIoAAWgVARQ+jIABaAAlEra+c+sJynM+Y8AAAAASUVORK5CYII=", variants: [{ label: "10g", price: 10 }, { label: "50g", price: 50 }] },
+      { id: 8, name: "দেবিঘট", category: "মাটির পাত্র", badge: "🏺 দেবিঘট", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABMklEQVR42u3SMQ0AIRAAQaygD2NoQcTXtAQB4OETOIop1sBmUsl1SVElEwSgAJSeADj7ko4FoAAUgAAKQAEIoAAUgAAKQAFokgAUgBKAAlACUABKAApACUABKAEoACUABaAEoACUABSAv/va0OEABBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAApAAAEEUAACCCCAAhBAAAEUgAACCKAABBBAAAUggAACKAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQEQQAABFIAAAgigAAQQQAAFIIAAAigAJQAFoASgAJQAFIASgAJQAlAASgAKQAlAASgBKAAFIIACUAACKAAFIIACUAACKAAFoBQEULoZgAJQAEohbRaswsJb81sTAAAAAElFTkSuQmCC", variants: [{ label: "1p", price: 30 }, { label: "2p", price: 60 }] }
+    ];
+
+    const DELETED_KEY = "the_fire_store_deleted_ids_v4";
+
+    function loadCustomItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function loadDeletedIds() {
+      try {
+        const raw = localStorage.getItem(DELETED_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDeletedIds(ids) {
+      try {
+        localStorage.setItem(DELETED_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    const ADMIN_PIN = "5550978724";
+    const ADMIN_SESSION_KEY = "the_fire_store_admin_unlocked_v4";
+    let adminUnlocked = false;
+    try {
+      adminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    } catch (e) {
+      adminUnlocked = false;
+    }
+
+    function setAdminUnlocked(val) {
+      adminUnlocked = !!val;
+      try {
+        if (adminUnlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    function promptAdminUnlock(onSuccessCallback) {
+      if (adminUnlocked) {
+        if (typeof onSuccessCallback === "function") onSuccessCallback();
+        return;
+      }
+      const entered = window.prompt("অ্যাডমিন পিন লিখুন:");
+      if (entered === null) return;
+      if (entered.trim() === ADMIN_PIN) {
+        setAdminUnlocked(true);
+        notify("অ্যাডমিন মোড চালু হয়েছে");
+        render();
+        if (typeof onSuccessCallback === "function") onSuccessCallback();
+      } else {
+        notify("ভুল পিন! কাস্টমাররা লিস্টিং যোগ বা ডিলিট করতে পারবেন না");
+      }
+    }
+
+    function lockAdminMode() {
+      setAdminUnlocked(false);
+      notify("অ্যাডমিন মোড লক করা হয়েছে");
+      render();
+    }
+
+    let customProducts = loadCustomItems();
+    let deletedIds = loadDeletedIds();
+
+    function rebuildProducts() {
+      products = customProducts.concat(defaultProducts).filter(function (p) {
+        return deletedIds.indexOf(p.id) < 0;
+      });
+    }
+
+    let products = [];
+    rebuildProducts();
+
+    function deleteProduct(pid) {
+      if (!adminUnlocked) {
+        promptAdminUnlock(function () {
+          deleteProduct(pid);
+        });
+        return;
+      }
+      const isCustom = customProducts.some(function (p) { return p.id === pid; });
+      if (isCustom) {
+        customProducts = customProducts.filter(function (p) { return p.id !== pid; });
+        saveCustomItems(customProducts);
+      } else if (deletedIds.indexOf(pid) < 0) {
+        deletedIds.push(pid);
+        saveDeletedIds(deletedIds);
+      }
+      cart = cart.filter(function (c) { return c.pid !== pid; });
+      wishlist = wishlist.filter(function (id) { return id !== pid; });
+      rebuildProducts();
+      syncBadges();
+      notify("লিস্টিং ডিলিট করা হয়েছে");
+      render();
+    }
+
+    function restoreAllDefaultProducts() {
+      if (!adminUnlocked) {
+        promptAdminUnlock(restoreAllDefaultProducts);
+        return;
+      }
+      deletedIds = [];
+      saveDeletedIds(deletedIds);
+      rebuildProducts();
+      initVariantMap();
+      notify("সব পুরনো লিস্টিং আবার ফিরিয়ে আনা হয়েছে");
+      render();
+    }
+
+    const categories = ["All", "পূজা সামগ্রী", "শস্য ও তিল", "মাটির পাত্র"];
+    const coupons = [
+      { code: "FIRE10", type: "pct", val: 10, min: 100, text: "₹১০০ বা তার বেশি অর্ডারে ১০% ছাড়" },
+      { code: "PUJA20", type: "flat", val: 20, min: 199, text: "₹১৯৯ বা তার বেশি অর্ডারে ₹২০ ছাড়" }
+    ];
+
+    let activeTab = "home";
+    let activeCat = "All";
+    let queryText = "";
+    let chosenVariant = {};
+    let cart = [];
+    let wishlist = [];
+    let appliedCoupon = null;
+    let uploadedPhoto = "";
+
+    function initVariantMap() {
+      products.forEach(function (p) {
+        if (typeof chosenVariant[p.id] === "undefined") chosenVariant[p.id] = 0;
+      });
+    }
+    initVariantMap();
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function () { el.style.display = "none"; }, 2000);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+      const btn = document.getElementById("tab-" + tab);
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    function handleSearch(val) {
+      queryText = (val || "").trim().toLowerCase();
+      document.getElementById("clearBtn").style.display = queryText ? "block" : "none";
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      handleSearch("");
+    }
+
+    function setVariant(pid, idx) {
+      chosenVariant[pid] = parseInt(idx, 10) || 0;
+      render();
+    }
+
+    function toggleWish(pid) {
+      if (wishlist.indexOf(pid) >= 0) {
+        wishlist = wishlist.filter(function (id) { return id !== pid; });
+        notify("Wishlist থেকে সরানো হয়েছে");
+      } else {
+        wishlist.push(pid);
+        notify("Wishlist-এ যুক্ত হয়েছে");
+      }
+      syncBadges();
+      render();
+    }
+
+    function addCart(pid) {
+      const vIdx = chosenVariant[pid] || 0;
+      const found = cart.find(function (c) { return c.pid === pid && c.vIdx === vIdx; });
+      if (found) found.qty += 1;
+      else cart.push({ pid: pid, vIdx: vIdx, qty: 1 });
+      syncBadges();
+      notify("কার্টে যোগ করা হয়েছে");
+      render();
+    }
+
+    function changeQty(pid, vIdx, delta) {
+      const idx = cart.findIndex(function (c) { return c.pid === pid && c.vIdx === vIdx; });
+      if (idx >= 0) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      syncBadges();
+      render();
+    }
+
+    function syncBadges() {
+      const qtySum = cart.reduce(function (acc, item) { return acc + item.qty; }, 0);
+      const cBadge = document.getElementById("cartCount");
+      cBadge.textContent = qtySum;
+      cBadge.style.display = qtySum > 0 ? "inline-block" : "none";
+
+      const wBadge = document.getElementById("wishCount");
+      wBadge.textContent = wishlist.length;
+      wBadge.style.display = wishlist.length > 0 ? "inline-block" : "none";
+    }
+
+    function cardHtml(p) {
+      const vIdx = chosenVariant[p.id] || 0;
+      const v = p.variants[vIdx] || p.variants[0];
+      const wished = wishlist.indexOf(p.id) >= 0;
+      const item = cart.find(function (c) { return c.pid === p.id && c.vIdx === vIdx; });
+
+      const opts = p.variants.map(function (vr, i) {
+        return '<option value="' + i + '"' + (i === vIdx ? ' selected' : '') + '>' + vr.label + ' = ₹' + vr.price + '</option>';
+      }).join("");
+
+      const actionHtml = item
+        ? '<div class="qty-box"><button type="button" onclick="changeQty(' + p.id + ',' + vIdx + ',-1)">-</button><span>' + item.qty + '</span><button type="button" onclick="changeQty(' + p.id + ',' + vIdx + ',1)">+</button></div>'
+        : '<button type="button" class="add-btn" onclick="addCart(' + p.id + ')">+ Add</button>';
+
+      return (
+        '<div class="card">' +
+          (adminUnlocked ? '<button type="button" class="wish-btn" style="right:40px;font-size:12px;" title="ডিলিট" onclick="deleteProduct(' + p.id + ')">🗑️</button>' : '') +
+          '<button type="button" class="wish-btn" onclick="toggleWish(' + p.id + ')">' + (wished ? '❤️' : '🤍') + '</button>' +
+          '<div class="thumb-box">' +
+            '<img src="' + p.img + '" alt="' + p.name + '" />' +
+            '<span class="thumb-tag">' + (p.badge || p.name) + '</span>' +
+          '</div>' +
+          '<div>' +
+            '<div class="cat-label">' + p.category + '</div>' +
+            '<div class="prod-name">' + p.name + '</div>' +
+            '<select class="variant-select" onchange="setVariant(' + p.id + ',this.value)">' + opts + '</select>' +
+          '</div>' +
+          '<div class="card-footer">' +
+            '<span class="price">₹' + v.price + '</span>' +
+            actionHtml +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function filterProducts() {
+      return products.filter(function (p) {
+        const catOk = activeCat === "All" || p.category === activeCat;
+        const qOk = !queryText || p.name.toLowerCase().indexOf(queryText) >= 0 || p.category.toLowerCase().indexOf(queryText) >= 0;
+        return catOk && qOk;
+      });
+    }
+
+    function catChipsHtml() {
+      return '<div class="cat-list">' + categories.map(function (c) {
+        const label = c === "All" ? "সব পণ্য" : c;
+        const cls = activeCat === c ? "cat-chip active" : "cat-chip";
+        return '<button type="button" class="' + cls + '" onclick="activeCat=\'' + c + '\';render()">' + label + '</button>';
+      }).join("") + '</div>';
+    }
+
+    function homeHtml() {
+      const list = filterProducts();
+      return (
+        '<div class="banner">' +
+          '<span class="banner-tag">THE FIRE STORE</span>' +
+          '<h2>পূজা ও নিত্যপ্রয়োজনীয় সামগ্রী এখন হাতের মুঠোয়!</h2>' +
+          '<p>সরাসরি হোয়াটসঅ্যাপে অর্ডার ও নতুন লিস্টিং যুক্ত করুন</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+            '<button type="button" class="banner-btn" style="margin-top:0;" onclick="switchTab(\'shop\')">সব পণ্য দেখুন →</button>' +
+            (adminUnlocked ? '<button type="button" class="banner-btn" style="margin-top:0;background:#fef3c7;" onclick="openModal()">+ নতুন পণ্য যোগ করুন</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="section-title"><span>ক্যাটাগরি</span></div>' +
+        catChipsHtml() +
+        '<div class="section-title"><span>আমাদের পণ্য (' + list.length + ')</span>' + (adminUnlocked ? '<button type="button" class="add-btn" onclick="openModal()">+ Add Item</button>' : '') + '</div>' +
+        '<div class="grid">' + list.map(cardHtml).join("") + '</div>'
+      );
+    }
+
+    function shopHtml() {
+      const list = filterProducts();
+      return (
+        '<div class="section-title"><span>সব পণ্য</span>' + (adminUnlocked ? '<button type="button" class="add-btn" onclick="openModal()">+ Add Item</button>' : '') + '</div>' +
+        catChipsHtml() +
+        (list.length ? '<div class="grid">' + list.map(cardHtml).join("") + '</div>' : '<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>')
+      );
+    }
+
+    function offersHtml() {
+      return (
+        '<div class="section-title"><span>বিশেষ অফার ও কুপন</span></div>' +
+        coupons.map(function (c) {
+          return (
+            '<div class="box" style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<div>' +
+                '<strong style="color:#ea580c;font-size:14px;">' + c.code + '</strong>' +
+                '<div style="font-size:12px;font-weight:700;margin-top:4px;">' + c.text + '</div>' +
+              '</div>' +
+              '<button type="button" class="primary-btn" onclick="applyCode(\'' + c.code + '\')">Apply</button>' +
+            '</div>'
+          );
+        }).join("")
+      );
+    }
+
+    function applyCode(code) {
+      appliedCoupon = coupons.find(function (c) { return c.code === code; }) || null;
+      notify(code + " কুপন অ্যাপ্লাই হয়েছে");
+      switchTab("cart");
+    }
+
+    function cartHtml() {
+      if (!cart.length) {
+        return '<div class="empty">আপনার কার্ট খালি আছে<br><br><button type="button" class="primary-btn" onclick="switchTab(\'shop\')">পণ্য দেখুন</button></div>';
+      }
+      let subtotal = 0;
+      const rows = cart.map(function (item) {
+        const p = products.find(function (x) { return x.id === item.pid; });
+        if (!p) return "";
+        const v = p.variants[item.vIdx] || p.variants[0];
+        const line = v.price * item.qty;
+        subtotal += line;
+        return (
+          '<div class="box" style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<div>' +
+              '<div style="font-size:13px;font-weight:800;">' + p.name + ' (' + v.label + ')</div>' +
+              '<div style="font-size:12px;color:#ea580c;font-weight:700;">₹' + v.price + ' × ' + item.qty + ' = ₹' + line + '</div>' +
+            '</div>' +
+            '<div class="qty-box">' +
+              '<button type="button" onclick="changeQty(' + p.id + ',' + item.vIdx + ',-1)">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" onclick="changeQty(' + p.id + ',' + item.vIdx + ',1)">+</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      let disc = 0;
+      if (appliedCoupon && subtotal >= appliedCoupon.min) {
+        disc = appliedCoupon.type === "flat" ? appliedCoupon.val : Math.round((subtotal * appliedCoupon.val) / 100);
+      }
+      const total = Math.max(0, subtotal - disc);
+
+      return (
+        '<div class="section-title"><span>আপনার কার্ট</span></div>' +
+        rows +
+        '<div class="box">' +
+          '<div style="font-size:12px;font-weight:800;margin-bottom:8px;">ডেলিভারির তথ্য</div>' +
+          '<input type="text" id="cName" class="field" placeholder="আপনার নাম *" />' +
+          '<input type="tel" id="cPhone" class="field" placeholder="মোবাইল নম্বর *" />' +
+          '<input type="text" id="cAddr" class="field" placeholder="সম্পূর্ণ ঠিকানা *" />' +
+        '</div>' +
+        '<div class="box">' +
+          '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>পণ্যের দাম</span><strong>₹' + subtotal + '</strong></div>' +
+          (disc > 0 ? '<div style="display:flex;justify-content:space-between;font-size:13px;color:#16a34a;margin-bottom:4px;"><span>ছাড় (' + appliedCoupon.code + ')</span><strong>-₹' + disc + '</strong></div>' : '') +
+          '<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;border-top:1px solid #e5e7eb;padding-top:8px;"><span>সর্বমোট</span><span>₹' + total + '</span></div>' +
+        '</div>' +
+        '<button type="button" class="wa-btn" onclick="sendWaOrder(' + subtotal + ',' + disc + ',' + total + ')">WhatsApp-এ অর্ডার করুন • ₹' + total + '</button>'
+      );
+    }
+
+    function sendWaOrder(subtotal, disc, total) {
+      const name = (document.getElementById("cName").value || "").trim();
+      const phone = (document.getElementById("cPhone").value || "").trim();
+      const addr = (document.getElementById("cAddr").value || "").trim();
+      if (!name || !phone || !addr) {
+        notify("নাম, ফোন ও ঠিকানা লিখুন");
+        return;
+      }
+      const lines = cart.map(function (item, i) {
+        const p = products.find(function (x) { return x.id === item.pid; });
+        const v = p.variants[item.vIdx] || p.variants[0];
+        return (i + 1) + ". " + p.name + " (" + v.label + ") x " + item.qty + " = ₹" + (v.price * item.qty);
+      }).join("\n");
+
+      const text = "🔥 *নতুন অর্ডার - The Fire Store* 🔥\n\nনাম: " + name + "\nফোন: " + phone + "\nঠিকানা: " + addr + "\n\nঅর্ডার:\n" + lines + "\n\nমোট: ₹" + subtotal + (disc > 0 ? "\nছাড়: -₹" + disc : "") + "\nসর্বমোট বিল: ₹" + total;
+      window.open("https://wa.me/" + STORE_WA + "?text=" + encodeURIComponent(text), "_blank");
+      cart = [];
+      appliedCoupon = null;
+      syncBadges();
+      notify("WhatsApp খোলা হচ্ছে...");
+      switchTab("home");
+    }
+
+    function wishHtml() {
+      const list = products.filter(function (p) { return wishlist.indexOf(p.id) >= 0; });
+      if (!list.length) return '<div class="empty">Wishlist খালি আছে</div>';
+      return '<div class="section-title"><span>Wishlist (' + list.length + ')</span></div><div class="grid">' + list.map(cardHtml).join("") + '</div>';
+    }
+
+    function profileHtml() {
+      const statusText = adminUnlocked ? "অ্যাডমিন মোড চালু (লিস্টিং যোগ ও ডিলিট করা যাবে)" : "কাস্টমার ভিউ (লিস্টিং যোগ ও ডিলিট লক করা আছে)";
+      const adminButtons = adminUnlocked
+        ? (
+            '<button type="button" class="primary-btn" onclick="openModal()">+ নতুন পণ্য লিস্টিং যোগ করুন</button>' +
+            (customProducts.length ? '<button type="button" class="secondary-btn" onclick="clearCustomItems()">নতুন পণ্য মুছুন</button>' : '') +
+            (deletedIds.length ? '<button type="button" class="secondary-btn" onclick="restoreAllDefaultProducts()">ডিলিট করা লিস্টিং ফেরান</button>' : '') +
+            '<button type="button" class="secondary-btn" onclick="lockAdminMode()">🔒 অ্যাডমিন লক করুন</button>'
+          )
+        : '<button type="button" class="primary-btn" onclick="promptAdminUnlock()">🔓 অ্যাডমিন পিন দিয়ে লগইন করুন</button>';
+
+      return (
+        '<div class="box">' +
+          '<div style="font-size:15px;font-weight:800;">The Fire Store</div>' +
+          '<div style="font-size:12px;color:#6b7280;margin:4px 0 4px;">WhatsApp: +91 9123797520 • যুক্ত পণ্য: ' + customProducts.length + ' টি • ডিলিট করা: ' + deletedIds.length + ' টি</div>' +
+          '<div style="font-size:12px;font-weight:700;color:' + (adminUnlocked ? '#16a34a' : '#ea580c') + ';margin-bottom:12px;">' + statusText + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            adminButtons +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function clearCustomItems() {
+      if (!adminUnlocked) {
+        promptAdminUnlock(clearCustomItems);
+        return;
+      }
+      customProducts = [];
+      saveCustomItems(customProducts);
+      rebuildProducts();
+      initVariantMap();
+      notify("যোগ করা নতুন পণ্যগুলো মুছে ফেলা হয়েছে");
+      render();
+    }
+
+    function openModal() {
+      if (!adminUnlocked) {
+        promptAdminUnlock(openModal);
+        return;
+      }
+      uploadedPhoto = "";
+      document.getElementById("photoPreviewBox").style.display = "none";
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function previewPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        uploadedPhoto = ev.target.result;
+        document.getElementById("photoPreviewImg").src = uploadedPhoto;
+        document.getElementById("photoFileName").textContent = file.name;
+        document.getElementById("photoPreviewBox").style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addProductSubmit(ev) {
+      ev.preventDefault();
+      if (!adminUnlocked) {
+        notify("শুধু অ্যাডমিন নতুন লিস্টিং সেভ করতে পারবেন");
+        return;
+      }
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCat").value;
+      const price = parseInt(document.getElementById("pPrice").value, 10) || 10;
+      const unit = document.getElementById("pUnit").value.trim() || "1p";
+      const id = Date.now();
+      const newItem = {
+        id: id,
+        name: name,
+        category: category,
+        badge: "🔥 " + name,
+        img: uploadedPhoto || "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAYAAACgLRjpAAABM0lEQVR42u3SMRGAMBAAwW+jD5ep8YAHZCR9iAdmnqfY4gzcbJxHe6SqwgQBKAClXwBc85LSAlAACkAABaAABFAACkAABaAANEkACkAJQAEoASgAJQAFoASgAJQAFIASgAJQAlAASgAKwNeNuys5AAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAAFIIAAAigAAQQQQAEIIIAACkAAAQRQAAIIIIACEEAAARSAAAIIoAAEEEAABSCAAAIoAAEEEEABCCCAAApAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQEAABBBAAAUggAACKAABBBBAAQgggAAKQAlAASgBKAAlAAWgBKAAlAAUgBKAAlACUABKAApAAQigABSAAApAAQigABSAAApAASgVAZS+DEABKAClkjaGJn9S87WTWQAAAABJRU5ErkJggg==",
+        variants: [{ label: unit, price: price }]
+      };
+      customProducts.unshift(newItem);
+      saveCustomItems(customProducts);
+      rebuildProducts();
+      chosenVariant[id] = 0;
+      ev.target.reset();
+      closeModal();
+      notify("নতুন পণ্য লিস্টিং যুক্ত ও সেভ হয়েছে");
+      switchTab("home");
+    }
+
+    function render() {
+      const main = document.getElementById("mainContent");
+      if (activeTab === "home") main.innerHTML = homeHtml();
+      else if (activeTab === "shop") main.innerHTML = shopHtml();
+      else if (activeTab === "offers") main.innerHTML = offersHtml();
+      else if (activeTab === "cart") main.innerHTML = cartHtml();
+      else if (activeTab === "wish") main.innerHTML = wishHtml();
+      else if (activeTab === "profile") main.innerHTML = profileHtml();
+    }
+
+    syncBadges();
+    render();
+  </script>
+</body>
+</html>
